@@ -364,6 +364,9 @@ def move_models_to_gpu(dl_pickers):
         logging.info("Running on CPU. CUDA is not available!")
         return
 
+    if isinstance(dl_pickers, list):
+        dl_pickers = dict(enumerate(dl_pickers))
+
     for key, dl_picker in dl_pickers.items():
         msg_model = (
             f"{key=}\n"
